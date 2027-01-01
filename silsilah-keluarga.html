@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Silsilah Keluarga Besar Bani Kong H. Bacil Bin H. Liman</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --surface: #ffffff;
+      --surface-soft: #fbf9f4;
+      --text: #1f2924;
+      --muted: #5d6a63;
+      --border: #ddd5c5;
+      --wife1: #135d4d;
+      --wife1-soft: #e9f4f0;
+      --wife2: #9b6515;
+      --wife2-soft: #fbf2e1;
+      --deceased: #737b78;
+      --shadow: 0 4px 16px rgba(31, 41, 36, 0.06);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      padding-bottom: 60px;
+    }
+
+    /* HEADER */
+    .hero {
+      background: linear-gradient(135deg, #0e4a3d 0%, #155f4f 55%, #1d4a40 100%);
+      color: #fff;
+      padding: 36px 20px 30px;
+      text-align: center;
+      border-bottom: 4px solid #c9973e;
+    }
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #f0cf8b;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.5rem, 3.6vw, 2.3rem);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .hero p {
+      color: #d9e8e3;
+      font-size: 0.95rem;
+      max-width: 680px;
+      margin: 0 auto 18px;
+    }
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+    .progress-wrap {
+      max-width: 340px;
+      margin: 16px auto 0;
+      font-size: 0.8rem;
+      color: #eef6f3;
+    }
+    .progress-track {
+      height: 7px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #e5b85c;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* TOOLBAR */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 243, 236, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .toolbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .search-box {
+      flex: 1 1 220px;
+      max-width: 320px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 0.88rem;
+      color: var(--text);
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--wife1); }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    button, .btn-label {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    button:hover, .btn-label:hover {
+      background: var(--surface-soft);
+      border-color: #b7ab95;
+    }
+    button.active {
+      background: var(--wife1);
+      color: #fff;
+      border-color: var(--wife1);
+    }
+    button.active-w2 {
+      background: var(--wife2);
+      color: #fff;
+      border-color: var(--wife2);
+    }
+    .btn-danger { color: #a02c2c; }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 1240px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+    }
+
+    /* LEGEND */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+
+    /* GENERASI 0 — PENDIRI */
+    .founders-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+      text-align: center;
+    }
+    .section-kicker {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .founders-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .marriage-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .marriage-line::before, .marriage-line::after {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: #c7bba4;
+    }
+    .founder-note {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* PERSON CARD & PHOTO SLOT */
+    .person {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 126px;
+      padding: 10px 6px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .person.bloodline { border-top: 3px solid var(--wife1); }
+    .person.bloodline-w2 { border-top: 3px solid var(--wife2); }
+    .person.spouse {
+      border-style: dashed;
+      border-color: #c2b8a5;
+      background: var(--surface-soft);
+    }
+    .person.founder {
+      width: 162px;
+      padding: 14px 10px;
+      border-top: 4px solid #c9973e;
+    }
+    .person.cicit {
+      width: 112px;
+      padding: 8px 5px;
+      background: #fcfbf8;
+    }
+    .person.match {
+      outline: 3px solid #e5b85c;
+      background: #fff9e8;
+      transform: scale(1.03);
+      box-shadow: 0 6px 18px rgba(201, 151, 62, 0.25);
+    }
+    .person.dim { opacity: 0.25; }
+
+    .avatar-wrap {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      margin-bottom: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .person.founder .avatar-wrap { width: 88px; height: 88px; }
+    .person.cicit .avatar-wrap { width: 54px; height: 54px; }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--wife1);
+      background: var(--wife1-soft);
+      border: 2.5px solid var(--wife1);
+      transition: transform 0.15s ease;
+    }
+    .person.bloodline-w2 .avatar {
+      color: var(--wife2);
+      background: var(--wife2-soft);
+      border-color: var(--wife2);
+    }
+    .person.spouse .avatar {
+      color: #5c6662;
+      background: #eef0ee;
+      border-color: #9ba39f;
+    }
+    .person.founder .avatar {
+      font-size: 1.35rem;
+      border-color: #c9973e;
+      color: #7b510b;
+      background: #fdf3de;
+    }
+    .person.deceased .avatar {
+      border-color: var(--deceased);
+      filter: grayscale(20%);
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .avatar-wrap:hover .avatar { transform: scale(1.05); }
+
+    .cam-badge {
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+    .person.cicit .cam-badge { width: 19px; height: 19px; font-size: 0.6rem; }
+
+    .person-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .person.founder .person-name { font-size: 0.86rem; }
+    .person.cicit .person-name { font-size: 0.73rem; }
+    .person-role {
+      font-size: 0.66rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .tag-alm {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.6rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #ebeeec;
+      color: #555e5a;
+      font-weight: 700;
+    }
+
+    /* BRANCH GROUP HEADER */
+    .wife-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 26px 0 14px;
+      font-family: Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--wife1);
+    }
+    .wife-banner.w2 { color: var(--wife2); }
+    .wife-banner::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      background: currentColor;
+      opacity: 0.2;
+    }
+
+    /* FAMILY BRANCH CARD */
+    .branch-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--wife1);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .branch-card.w2 { border-left-color: var(--wife2); }
+
+    .branch-header {
+      width: 100%;
+      border: none;
+      border-radius: 0;
+      background: var(--surface);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .branch-header:hover { background: var(--surface-soft); }
+    .branch-title {
+      font-family: Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .branch-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+    .chevron {
+      font-size: 0.9rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+    .branch-card.open .chevron { transform: rotate(180deg); }
+
+    .branch-body {
+      display: none;
+      padding: 4px 20px 22px;
+      border-top: 1px solid #ede7db;
+    }
+    .branch-card.open .branch-body { display: block; }
+
+    .gen1-couple {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 0 12px;
+    }
+    .tree-stem {
+      width: 2px;
+      height: 22px;
+      background: #c7bba4;
+      margin: 0 auto;
+    }
+
+    .units-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+      border-top: 2px solid #dfd7c7;
+      padding-top: 16px;
+    }
+    .family-unit {
+      background: #faf8f3;
+      border: 1px solid #e4dccb;
+      border-radius: 12px;
+      padding: 14px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .unit-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+    .couple-row {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .children-block {
+      width: 100%;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1.5px dashed #d6ccb8;
+    }
+    .children-label {
+      text-align: center;
+      font-size: 0.66rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .children-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* MODAL PREVIEW FOTO */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 28, 24, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 340px;
+      width: 100%;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .modal img {
+      width: 168px;
+      height: 168px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--wife1);
+      margin-bottom: 12px;
+    }
+    .modal h3 { font-size: 1rem; margin-bottom: 4px; }
+    .modal p { font-size: 0.8rem; color: var(--muted); margin-bottom: 16px; }
+    .modal-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+    /* PRINT */
+    @media print {
+      body { background: #fff; padding-bottom: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .toolbar, .cam-badge, .progress-wrap { display: none !important; }
+      .branch-card { break-inside: avoid; box-shadow: none; }
+      .branch-body { display: block !important; }
+      .family-unit { break-inside: avoid; }
+    }
+
+    @media (max-width: 640px) {
+      .person { width: 112px; }
+      .person.founder { width: 132px; }
+      .marriage-line::before, .marriage-line::after { width: 12px; }
+      .units-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-eyebrow">Pohon Keluarga &amp; Arsip Foto</div>
+    <h1>Bani Kong H. Bacil Bin H. Liman</h1>
+    <p>Klik lingkaran foto pada setiap anggota keluarga untuk memasang foto dari perangkat Anda. Semua foto tersimpan otomatis di browser dan dapat di-backup ke file JSON.</p>
+    <div class="stats-bar" id="statsBar"></div>
+    <div class="progress-wrap">
+      <div id="photoProgressText">Foto terpasang: 0 / 0</div>
+      <div class="progress-track"><div class="progress-fill" id="photoProgressFill"></div></div>
+    </div>
+  </header>
+
+  <nav class="toolbar">
+    <div class="toolbar-inner">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Cari nama anggota keluarga..." />
+      </div>
+      <div class="btn-group">
+        <button class="active" data-filter="all">Semua (6)</button>
+        <button data-filter="w1">Istri 1: Hj. Nimol (5)</button>
+        <button data-filter="w2">Istri 2: Uwa Kecit (1)</button>
+      </div>
+      <div class="btn-group">
+        <button id="expandAllBtn">Buka Semua</button>
+        <button id="collapseAllBtn">Tutup Semua</button>
+        <button id="exportBtn">Backup JSON</button>
+        <label class="btn-label" for="importInput">Import JSON</label>
+        <input type="file" id="importInput" accept="application/json" hidden />
+        <button id="printBtn">Cetak / PDF</button>
+        <button id="resetBtn" class="btn-danger">Reset Foto</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="legend">
+      <span><i class="dot" style="background: var(--wife1);"></i> Garis Hj. Nimol (Istri 1)</span>
+      <span><i class="dot" style="background: var(--wife2);"></i> Garis Uwa Hj. Kecit (Istri 2)</span>
+      <span><i class="dot" style="background: #fff; border: 2px dashed #9ba39f;"></i> Menantu / Pasangan</span>
+      <span><i class="dot" style="background: var(--deceased);"></i> Alm. / Almh.</span>
+    </div>
+
+    <section class="founders-section" id="foundersSection"></section>
+    <div id="treeContainer"></div>
+  </main>
+
+  <!-- Hidden file input untuk upload foto -->
+  <input type="file" id="photoFileInput" accept="image/*" hidden />
+
+  <!-- Modal pratinjau foto -->
+  <div class="modal-backdrop" id="photoModal">
+    <div class="modal">
+      <img id="modalImg" src="" alt="" />
+      <h3 id="modalName"></h3>
+      <p id="modalRole"></p>
+      <div class="modal-actions">
+        <button id="modalChangeBtn" class="active">Ganti Foto</button>
+        <button id="modalDeleteBtn" class="btn-danger">Hapus Foto</button>
+        <button id="modalCloseBtn">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * TIPS FOTO PERMANEN (Opsional):
+     * Jika tidak ingin mengandalkan penyimpanan browser, buat folder "img/" di sebelah file ini
+     * lalu isi properti photo pada masing-masing anggota, contoh: photo: "img/h-bacil.jpg"
+     */
+    const FOUNDERS = {
+      husband: { id: "g0-bacil", name: "Kong H. Bacil Bin H. Liman", role: "Pendiri Keluarga", photo: "" },
+      wife1:   { id: "g0-nimol", name: "Hj. Nimol Binti Panjul", role: "Istri Pertama", photo: "" },
+      wife2:   { id: "g0-kecit", name: "Hj. Kecit Binti Saja", role: "Istri Kedua (Uwa Kecit)", photo: "" }
+    };
+
+    const BRANCHES = [
+      {
+        id: "branch-hambali",
+        motherGroup: "w1",
+        title: "Keluarga Alm. H. H. Hambali Bin H. Bacil",
+        motherLabel: "Putra dari Hj. Nimol Binti Panjul",
+        childParent:  { id: "b1-hambali", name: "Alm. H. H. Hambali Bin H. Bacil", role: "Anak Ke-1", deceased: true, photo: "" },
+        spouseParent: { id: "b1-fatimah", name: "Alm. Hj. Fatimah Binti H. Sarun", role: "Menantu", deceased: true, photo: "" },
+        units: [
+          {
+            label: "Cucu 1",
+            member: { id: "b1-c1-hamidah", name: "Hamidah", role: "Cucu", photo: "" },
+            spouse: { id: "b1-c1-asary", name: "Muhammad As'ary", role: "Pasangan", photo: "" },
+            children: [
+              { id: "b1-c1-g1-nilna", name: "Nilna Nailal Adibah", role: "Cicit", photo: "" }
+            ]
+          },
+          {
+            label: "Cucu 2",
+            member: { id: "b1-c2-hasunah", name: "Hasunah", role: "Cucu", photo: "" },
+            spouse: { id: "b1-c2-warto", name: "Warto", role: "Pasangan", photo: "" },
+            children: [
+              { id: "b1-c2-g1-rinaldi", name: "Rinaldi Ariansyah", role: "Cicit", photo: "" },
+              { id: "b1-c2-g2-hafidz", name: "M. Hafidz Nurrahman", role: "Cicit", photo: "" },
+              { id: "b1-c2-g3-ayu", name: "Ayu Sofwatun Nadwa", role: "Cicit", photo: "" }
+            ]
+          },
+          {
+            label: "Cucu 3",
+            member: { id: "b1-c3-yunus", name: "M. Yunus", role: "Cucu", photo: "" },
+            spouse: { id: "b1-c3-sumiyati", name: "Sumiyati", role: "Pasangan", photo: "" },
+            children: [
+              { id: "b1-c3-g1-zahratul", name: "Zahratul wardah", role: "Cicit", photo: "" },
+              { id: "b1-c3-g2-muzaki", name: "Muzaki hazami ahmad", role: "Cicit", photo: "" },
+              { id: "b1-c3-g3-syakira", name: "Syakira Nuril Maulida", role: "Cicit", photo: "" },
+              { id: "b1-c3-g4-adlan", name: "Adlan Zaini ahmad", role: "Cicit", photo: "" },
+              { id: "b1-c3-g5-hilwa", name: "Hilwa Niswatun naja", role: "Cicit", photo: "" }
+            ]
+          },
+          {
+            label: "Cucu 4",
+            member: { id: "b1-c4-jubaedah", name: "Jubaedah", role: "Cucu", photo: "" },
+            spouse: { id: "b1-c4-muhajar", name: "Muhajar", role: "Pasangan", photo: "" },
+            children: [
+              { id: "b1-c4-g1-fitri", name: "Fitri Aulia Ramadanti", role: "Cicit", photo: "" },
+              { id: "b1-c4-g2-kaila", name: "Kaila Khairun nisa", role: "Cicit", photo: "" },
+              { id: "b1-c4-g3-habibullah", name: "Habibullah zaini", role: "Cicit", photo: "" }
+            ]
+          },
+          {
+            label: "Cucu 5",
+            member: { id: "b1-c5-fauzi", name: "Muhammad Fauzi", role: "Cucu", photo: "" },
+            spouse: { id: "b1-c5-lulu", name: "Lulu AL", role: "Pasangan", photo: "" },
+            children: [
+              { id: "b1-c5-g1-jenna", name: "Jenna Malika Shofa", role: "Cicit", photo: "" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "branch-rahmah",
+        motherGroup: "w1",
+        title: "Keluarga Hj. Rahmah Binti H. Bacil",
+        motherLabel: "Putri dari Hj. Nimol Binti Panjul",
+        childParent:  { id: "b2-rahmah", name: "Hj. Rahmah Binti H. Bacil", role: "Anak Ke-2", photo: "" },
+        spouseParent: { id: "b2-sobur", name: "Alm. H. Sobur Bin H. Arman", role: "Menantu", deceased: true, photo: "" },
+        units: [
+          {
+            label: "Cucu 1",
+            member: { id: "b2-c1-maulana", name: "Maulana", role: "Cucu", photo: "" },
+            spouse: { id: "b2-c1-alia", name: "Alia Ulpah", role: "Pasangan", photo: "" },
+            children: [
+              { id: "b2-c1-g1-wildan", name: "Wildan Ramadhani", role: "Cicit", photo: "" },
+              { id: "b2-c1-g2-nahla", name: "Nahla Maulida Rahma", role: "Cicit", photo: "" }
+            ]
+          },
+          {
+            label: "Cucu 2",
+            member: { id: "b2-c2-baihaqi", name: "Baihaqi", role: "Cucu", photo: "" },
+            spouse: { id: "b2-c2-mulyati", name: "Mulyati", role: "Pasangan", photo: "" },
+            children: [
+              { id: "b2-c2-g1-mulyathir", name: "Achmad Mulyathir Midzy", role: "Cicit", photo: "" },
+              { id: "b2-c2-g2-hana", name: "Hana Athirah Azalia", role: "Cicit", photo: "" },
+              { id: "b2-c2-g3-auladhi", name: "Auladhi Mushofa", role: "Cicit", photo: "" }
+            ]
+          },
+          {
+            label: "Cucu 3",
+            member: { id: "b2-c3-jailani", name: "Jailani", role: "Cucu", photo: "" },
+            spouse: { id: "b2-c3-sitifatimah", name: "Siti Fatimah Umar", role: "Pasangan", photo: "" },
+            children: [
+              { id: "b2-c3-g1-maulidi", name: "Achmad Maulidi Setya", role: "Cicit", photo: "" },
+              { id: "b2-c3-g2-almunadi", name: "Achmad Al Munadi", role: "Cicit", photo: "" },
+              { id: "b2-c3-g3-ameera", name: "Ameera Ryana", role: "Cicit", photo: "" }
+            ]
+          },
+          {
+            label: "Cucu 4",
+            member: { id: "b2-c4-baidowi", name: "Akhmad Baidowi", role: "Cucu", photo: "" },
+            spouse: { id: "b2-c4-dian", name: "Dian Puspita Sari", role: "Pasangan", photo: "" },
+            children: [
+              { id: "b2-c4-g1-abidzar", name: "Muhammad Abidzar Khalifi", role: "Cicit", photo: "" }
+            ]
+          },
+          {
+            label: "Cucu 5",
+            member: { id: "b2-c5-iqbal", name: "Muhammad Iqbal", role: "Cucu", photo: "" },
+            spouse: { id: "b2-c5-syafrotul", name: "Syafrotul Millah", role: "Pasangan", photo: "" },
+            children: [
+              { id: "b2-c5-g1-fairouzi", name: "Muhammad Fairouzi Albayaan", role: "Cicit", photo: "" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "branch-nahrawi",
+        motherGroup: "w1",
+        title: "Keluarga Alm. H. Nahrawi Bin H. Bacil",
+        motherLabel: "Putra dari Hj. Nimol Binti Panjul",
+        childParent:  { id: "b3-nahrawi", name: "Alm. H. Nahrawi Bin H. Bacil", role: "Anak Ke-3", deceased: true, photo: "" },
+        spouseParent: { id: "b3-halimatus", name: "Hj. Halimatus Sa’diah Binti H. Marip", role: "Menantu", photo: "" },
+        units: [
+          {
+            label: "Cucu 1",
+            member: { id: "b3-c1-yasin", name: "Alm. Mohamnad Yasin", role: "Cucu", deceased: true, photo: "" },
+            spouse: null,
+            children: []
+          },
+          {
+            label: "Cucu 2",
+            member: { id: "b3-c2-muslimah", name: "Alm. Muslimah", role: "Cucu", deceased: true, photo: "" },
+            spouse: null,
+            children: []
+          },
+          {
+            label: "Cucu 3",
+            member: { id: "b3-c3-rusdah", name: "Rusdah", role: "Cucu", photo: "" },
+            spouse: { id: "b3-c3-nian", name: "Nian Tabrani", role: "Pasangan", photo: "" },
+            children: [
+              { id: "b3-c3-g1-aulia", name: "Aulia Khairunnida", role: "Cicit", photo: "" },
+              { id: "b3-c3-g2-ezaky", name: "Ezaky Muhammad Fardhan", role: "Cicit", photo: "" },
+              { id: "b3-c3-g3-atha", name: "Atha Mirza El Rafie", role: "Cicit", photo: "" }
+            ]
+          },
+          {
+            label: "Cucu 4",
+            member: { id: "b3-c4-rusmiati", name: "Alm. Rusmiati", role: "Cucu", deceased: true, photo: "" },
+            spouse: null,
+            children: []
+          },
+          {
+            label: "Cucu 5",
+            member: { id: "b3-c5-husni", name: "Husni Mubarok", role: "Cucu", photo: "" },
+            spouse: { id: "b3-c5-nurmah", name: "Nurmah", role: "Pasangan", photo: "" },
+            children: [
+              { id: "b3-c5-g1-rizki", name: "Muhammad Rizki Ramadhan Mubarok", role: "Cicit", photo: "" }
+            ]
+          },
+          {
+            label: "Cucu 6",
+            member: { id: "b3-c6-linda", name: "Linda Yulyati", role: "Cucu", photo: "" },
+            spouse: { id: "b3-c6-zaenal", name: "Ust. Zaenal Arifin", role: "Pasangan", photo: "" },
+            children: [
+              { id: "b3-c6-g1-hannaan", name: "Hannaan Elmaheer Zaenal", role: "Cicit", photo: "" },
+              { id: "b3-c6-g2-hannina", name: "Hannina Al Mahiera Zaenal", role: "Cicit", photo: "" },
+              { id: "b3-c6-g3-zayyina", name: "Zayyina Al Farha Zaenal", role: "Cicit", photo: "" }
+            ]
+          },
+          {
+            label: "Cucu 7",
+            member: { id: "b3-c7-rausan", name: "Akhmad Rausan Pikri", role: "Cucu", photo: "" },
+            spouse: { id: "b3-c7-habibah", name: "Siti Habibah", role: "Pasangan", photo: "" },
+            children: [
+              { id: "b3-c7-g1-kashif", name: "Kashif Muhammad Nur Fikri", role: "Cicit", photo: "" }
+            ]
+          },
+          {
+            label: "Cucu 8",
+            member: { id: "b3-c8-syifa", name: "Syifa Pauziah", role: "Cucu", photo: "" },
+            spouse: { id: "b3-c8-arif", name: "Ahmad Arif Fadilah", role: "Pasangan", photo: "" },
+            children: [
+              { id: "b3-c8-g1-karenza", name: "Karenza Zayba Chandani", role: "Cicit", photo: "" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "branch-mahdi",
+        motherGroup: "w1",
+        title: "Keluarga Alm. H. Mahdi Bin H. Bacil",
+        motherLabel: "Putra dari Hj. Nimol Binti Panjul",
+        childParent:  { id: "b4-mahdi", name: "Alm. H. Mahdi Bin H. Bacil", role: "Anak Ke-4", deceased: true, photo: "" },
+        spouseParent: { id: "b4-ronih", name: "Hj. Nyai Ronih Binti Rosid", role: "Menantu", photo: "" },
+        units: [
+          {
+            label: "Cucu 1",
+            member: { id: "b4-c1-raziv", name: "Raziv Fahmi", role: "Cucu", photo: "" },
+            spouse: { id: "b4-c1-suci", name: "Suci Apriyanti", role: "Pasangan", photo: "" },
+            children: [
+              { id: "b4-c1-g1-mirza", name: "Mirza Shaka Fahmi", role: "Cicit", photo: "" }
+            ]
+          },
+          {
+            label: "Cucu 2",
+            member: { id: "b4-c2-syahrur", name: "Syahrur Rifqi", role: "Cucu", photo: "" },
+            spouse: { id: "b4-c2-anggita", name: "Anggita Hanggraini", role: "Pasangan", photo: "" },
+            children: [
+              { id: "b4-c2-g1-fairel", name: "Fairel Akhdan Ziyad", role: "Cicit", photo: "" }
+            ]
+          },
+          {
+            label: "Cucu 3",
+            member: { id: "b4-c3-farhan", name: "Farhan Muafif", role: "Cucu", photo: "" },
+            spouse: null,
+            children: []
+          },
+          {
+            label: "Cucu 4",
+            member: { id: "b4-c4-syarnubi", name: "Muhammad Syarnubi", role: "Cucu", photo: "" },
+            spouse: null,
+            children: []
+          }
+        ]
+      },
+      {
+        id: "branch-barkah",
+        motherGroup: "w1",
+        title: "Keluarga Ibu Barkah Binti H. Bacil",
+        motherLabel: "Putri dari Hj. Nimol Binti Panjul",
+        childParent:  { id: "b5-barkah", name: "Ibu Barkah Binti H. Bacil", role: "Anak Ke-5", photo: "" },
+        spouseParent: { id: "b5-gopur", name: "Alm. Abd Gopur Bin H. Abd Qodir", role: "Menantu", deceased: true, photo: "" },
+        units: [
+          {
+            label: "Cucu 1",
+            member: { id: "b5-c1-sarif", name: "Sarif Hidayatullah", role: "Cucu", photo: "" },
+            spouse: { id: "b5-c1-aisyah", name: "Siti Aisyah", role: "Pasangan", photo: "" },
+            children: [
+              { id: "b5-c1-g1-azka", name: "M. Azka Rafasya", role: "Cicit", photo: "" },
+              { id: "b5-c1-g2-zulfikar", name: "Zulfikar Maulana Yusuf", role: "Cicit", photo: "" }
+            ]
+          },
+          {
+            label: "Cucu 2",
+            member: { id: "b5-c2-sarkowi", name: "Ahmad Sarkowi", role: "Cucu", photo: "" },
+            spouse: null,
+            children: []
+          },
+          {
+            label: "Cucu 3",
+            member: { id: "b5-c3-nurbaiti", name: "Nurbaiti", role: "Cucu", photo: "" },
+            spouse: { id: "b5-c3-fadilah", name: "Ahmad Fadilah", role: "Pasangan", photo: "" },
+            children: [
+              { id: "b5-c3-g1-sakinah", name: "Sakinah Mumtadzah Fadilah", role: "Cicit", photo: "" }
+            ]
+          },
+          {
+            label: "Cucu 4",
+            member: { id: "b5-c4-eva", name: "Eva Lutfia", role: "Cucu", photo: "" },
+            spouse: { id: "b5-c4-fajar", name: "Fajar Hardiansyah", role: "Pasangan", photo: "" },
+            children: [
+              { id: "b5-c4-g1-gilby", name: "Gilby Aijaz Hardiansyah", role: "Cicit", photo: "" }
+            ]
+          },
+          {
+            label: "Cucu 5",
+            member: { id: "b5-c5-rabiatul", name: "Rabiatul Adawiyah", role: "Cucu", photo: "" },
+            spouse: null,
+            children: []
+          }
+        ]
+      },
+      {
+        id: "branch-umroh",
+        motherGroup: "w2",
+        title: "Keluarga Ibu Umroh Binti H. Bacil",
+        motherLabel: "Putri tunggal dari Uwa Hj. Kecit Binti Saja",
+        childParent:  { id: "b6-umroh", name: "Ibu Umroh Binti H. Bacil", role: "Anak Tunggal (Istri 2)", photo: "" },
+        spouseParent: { id: "b6-kamir", name: "Alm. Kamir Bin Lein", role: "Menantu", deceased: true, photo: "" },
+        units: [
+          {
+            label: "Cucu 1",
+            member: { id: "b6-c1-suherman", name: "Suherman", role: "Cucu", photo: "" },
+            spouse: { id: "b6-c1-anita", name: "Anita", role: "Pasangan", photo: "" },
+            children: [
+              { id: "b6-c1-g1-rafli", name: "Muhamad Rafli", role: "Cicit", photo: "" },
+              { id: "b6-c1-g2-abizam", name: "Abizam Mikhael", role: "Cicit", photo: "" },
+              { id: "b6-c1-g3-aysel", name: "Aysel Suherman", role: "Cicit", photo: "" }
+            ]
+          },
+          {
+            label: "Cucu 2",
+            member: { id: "b6-c2-damin", name: "Damin", role: "Cucu", photo: "" },
+            spouse: { id: "b6-c2-eva", name: "Eva", role: "Pasangan", photo: "" },
+            children: [
+              { id: "b6-c2-g1-sahrudin", name: "Sahrudin", role: "Cicit", photo: "" }
+            ]
+          },
+          {
+            label: "Cucu 3",
+            member: { id: "b6-c3-iwan", name: "Iwan Setiawan", role: "Cucu", photo: "" },
+            spouse: { id: "b6-c3-dewi", name: "Dewi Yulia N", role: "Pasangan", photo: "" },
+            children: [
+              { id: "b6-c3-g1-iqlima", name: "Iqlima Aulia Putri", role: "Cicit", photo: "" },
+              { id: "b6-c3-g2-syaikhu", name: "Syaikhu Efendi Setiawan", role: "Cicit", photo: "" },
+              { id: "b6-c3-g3-mirza", name: "Mirza Setiawan", role: "Cicit", photo: "" }
+            ]
+          },
+          {
+            label: "Cucu 4",
+            member: { id: "b6-c4-zaenal", name: "Zaenal Abidin", role: "Cucu", photo: "" },
+            spouse: { id: "b6-c4-nensi", name: "Nensi Andriani", role: "Pasangan", photo: "" },
+            children: [
+              { id: "b6-c4-g1-rahmat", name: "Rahmat Effendy Abidin", role: "Cicit", photo: "" },
+              { id: "b6-c4-g2-zarifah", name: "Zarifah Nurrohmah", role: "Cicit", photo: "" }
+            ]
+          },
+          {
+            label: "Cucu 5",
+            member: { id: "b6-c5-karmila", name: "Karmila", role: "Cucu", photo: "" },
+            spouse: { id: "b6-c5-aryadi", name: "Aryadi", role: "Pasangan", photo: "" },
+            children: [
+              { id: "b6-c5-g1-athaya", name: "Athaya Gibran Ramadhan", role: "Cicit", photo: "" },
+              { id: "b6-c5-g2-zhafirah", name: "Zhafirah Nada Inayah", role: "Cicit", photo: "" }
+            ]
+          },
+          {
+            label: "Cucu 6",
+            member: { id: "b6-c6-miftahul", name: "Miftahul Zannah", role: "Cucu", photo: "" },
+            spouse: { id: "b6-c6-reno", name: "Reno Saputra", role: "Pasangan", photo: "" },
+            children: [
+              { id: "b6-c6-g1-khairan", name: "Muhammad Khairan Alhanan", role: "Cicit", photo: "" },
+              { id: "b6-c6-g2-uwais", name: "Uwais Shakeel Alman", role: "Cicit", photo: "" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "silsilah_bacil_photos_v1";
+    let photoStore = loadPhotos();
+    let currentFilter = "all";
+    let searchTerm = "";
+    let openBranches = new Set(BRANCHES.map(b => b.id));
+    let activePerson = null;
+
+    function getAllPeople() {
+      const list = [FOUNDERS.husband, FOUNDERS.wife1, FOUNDERS.wife2];
+      BRANCHES.forEach(b => {
+        list.push(b.childParent, b.spouseParent);
+        b.units.forEach(u => {
+          list.push(u.member);
+          if (u.spouse) list.push(u.spouse);
+          u.children.forEach(c => list.push(c));
+        });
+      });
+      return list;
+    }
+
+    const PEOPLE_MAP = new Map(getAllPeople().map(p => [p.id, p]));
+
+    function loadPhotos() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function savePhotos() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(photoStore));
+      } catch {
+        alert("Penyimpanan browser penuh. Silakan klik Backup JSON untuk menyimpan foto Anda.");
+      }
+    }
+
+    function esc(str) {
+      return String(str).replace(/[&<>"']/g, s => (
+        { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]
+      ));
+    }
+
+    function getInitials(name) {
+      const cleaned = name
+        .replace(/\b(Alm\.?|Almh\.?|Kong|Uwa|Ibu|Ust\.?|Hj\.?|H\.?)\b/gi, "")
+        .replace(/\b(Bin|Binti)\b.*/i, "")
+        .replace(/[^\p{L}\s]/gu, " ")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+      if (!cleaned.length) return "?";
+      if (cleaned.length === 1) return cleaned[0].slice(0, 2).toUpperCase();
+      return (cleaned[0][0] + cleaned[1][0]).toUpperCase();
+    }
+
+    function getStats() {
+      const all = getAllPeople();
+      const totalPhoto = all.filter(p => Boolean(photoStore[p.id] || p.photo)).length;
+      const cucu = BRANCHES.reduce((s, b) => s + b.units.length, 0);
+      const menantuCucu = BRANCHES.reduce((s, b) => s + b.units.filter(u => u.spouse).length, 0);
+      const cicit = BRANCHES.reduce((s, b) => s + b.units.reduce((x, u) => x + u.children.length, 0), 0);
+      return { total: all.length, totalPhoto, cucu, menantuCucu, cicit };
+    }
+
+    function renderPersonCard(person, variantClass) {
+      const photoUrl = photoStore[person.id] || person.photo || "";
+      const q = searchTerm.trim().toLowerCase();
+      const isMatch = q && person.name.toLowerCase().includes(q);
+      const isDim = q && !isMatch;
+      const classes = [
+        "person",
+        variantClass,
+        person.deceased ? "deceased" : "",
+        isMatch ? "match" : "",
+        isDim ? "dim" : ""
+      ].filter(Boolean).join(" ");
+
+      const avatarInner = photoUrl
+        ? `<img src="${esc(photoUrl)}" alt="${esc(person.name)}" />`
+        : esc(getInitials(person.name));
+
+      return `
+        <div class="${classes}" data-person-id="${esc(person.id)}">
+          <div class="avatar-wrap" data-avatar-id="${esc(person.id)}" title="Klik untuk pasang / lihat foto">
+            <div class="avatar">${avatarInner}</div>
+            <span class="cam-badge">${photoUrl ? "✎" : "📷"}</span>
+          </div>
+          <div class="person-name">${esc(person.name)}</div>
+          <div class="person-role">${esc(person.role)}</div>
+          ${person.deceased ? '<span class="tag-alm">Almarhum/ah</span>' : ""}
+        </div>
+      `;
+    }
+
+    function renderFounders() {
+      const el = document.getElementById("foundersSection");
+      el.innerHTML = `
+        <div class="section-kicker">Generasi 0 · Pendiri Keluarga Besar</div>
+        <div class="founders-row">
+          ${renderPersonCard(FOUNDERS.wife1, "founder bloodline")}
+          <div class="marriage-line">Istri 1</div>
+          ${renderPersonCard(FOUNDERS.husband, "founder")}
+          <div class="marriage-line">Istri 2</div>
+          ${renderPersonCard(FOUNDERS.wife2, "founder bloodline-w2")}
+        </div>
+        <p class="founder-note">
+          Istri pertama (<strong>Hj. Nimol Binti Panjul</strong>): 5 anak &nbsp;·&nbsp;
+          Istri kedua (<strong>Uwa Hj. Kecit Binti Saja</strong>): 1 anak (Ibu Umroh)
+        </p>
+      `;
+    }
+
+    function renderBranch(branch) {
+      const isW2 = branch.motherGroup === "w2";
+      const lineCls = isW2 ? "bloodline-w2" : "bloodline";
+      const q = searchTerm.trim().toLowerCase();
+      const hasMatch = q && [
+        branch.childParent,
+        branch.spouseParent,
+        ...branch.units.flatMap(u => [u.member, u.spouse, ...u.children].filter(Boolean))
+      ].some(p => p.name.toLowerCase().includes(q));
+
+      const isOpen = openBranches.has(branch.id) || hasMatch;
+      const cucuCount = branch.units.length;
+      const cicitCount = branch.units.reduce((s, u) => s + u.children.length, 0);
+      const memberCount = 2 + cucuCount + branch.units.filter(u => u.spouse).length + cicitCount;
+
+      const unitsHtml = branch.units.map(u => {
+        const childrenHtml = u.children.length
+          ? `
+            <div class="children-block">
+              <div class="children-label">Anak (${u.children.length})</div>
+              <div class="children-row">
+                ${u.children.map(ch => renderPersonCard(ch, `cicit ${lineCls}`)).join("")}
+              </div>
+            </div>
+          `
+          : "";
+
+        return `
+          <div class="family-unit">
+            <div class="unit-label">${esc(u.label)}</div>
+            <div class="couple-row">
+              ${renderPersonCard(u.member, lineCls)}
+              ${u.spouse ? renderPersonCard(u.spouse, "spouse") : ""}
+            </div>
+            ${childrenHtml}
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <article class="branch-card ${isW2 ? "w2" : ""} ${isOpen ? "open" : ""}" data-branch="${esc(branch.id)}">
+          <button class="branch-header" type="button" data-toggle="${esc(branch.id)}">
+            <div>
+              <div class="branch-title">${esc(branch.title)}</div>
+              <div class="branch-sub">${esc(branch.motherLabel)} · ${cucuCount} anak · ${cicitCount} cucu · Total ${memberCount} orang</div>
+            </div>
+            <span class="chevron">▼</span>
+          </button>
+          <div class="branch-body">
+            <div class="gen1-couple">
+              ${renderPersonCard(branch.childParent, lineCls)}
+              <div class="marriage-line">&amp;</div>
+              ${renderPersonCard(branch.spouseParent, "spouse")}
+            </div>
+            <div class="tree-stem"></div>
+            <div class="units-grid">${unitsHtml}</div>
+          </div>
+        </article>
+      `;
+    }
+
+    function render() {
+      const s = getStats();
+      document.getElementById("statsBar").innerHTML = `
+        <span class="stat-pill">Total: <strong>${s.total}</strong> orang</span>
+        <span class="stat-pill">6 Anak · ${s.cucu} Cucu · ${s.cicit} Cicit</span>
+        <span class="stat-pill">4 Generasi</span>
+      `;
+      document.getElementById("photoProgressText").textContent = `Foto terpasang: ${s.totalPhoto} / ${s.total}`;
+      document.getElementById("photoProgressFill").style.width = `${Math.round((s.totalPhoto / s.total) * 100)}%`;
+
+      renderFounders();
+
+      const w1Branches = BRANCHES.filter(b => b.motherGroup === "w1");
+      const w2Branches = BRANCHES.filter(b => b.motherGroup === "w2");
+      let html = "";
+
+      if (currentFilter === "all" || currentFilter === "w1") {
+        html += `<h2 class="wife-banner">Garis Istri Pertama — Hj. Nimol Binti Panjul (5 Cabang)</h2>`;
+        html += w1Branches.map(renderBranch).join("");
+      }
+      if (currentFilter === "all" || currentFilter === "w2") {
+        html += `<h2 class="wife-banner w2">Garis Istri Kedua — Uwa Hj. Kecit Binti Saja (1 Cabang)</h2>`;
+        html += w2Branches.map(renderBranch).join("");
+      }
+
+      document.getElementById("treeContainer").innerHTML = html;
+    }
+
+    // EVENT DELEGATION: Toggle cabang & klik avatar
+    document.addEventListener("click", e => {
+      const toggleBtn = e.target.closest("[data-toggle]");
+      if (toggleBtn) {
+        const id = toggleBtn.getAttribute("data-toggle");
+        if (openBranches.has(id)) openBranches.delete(id);
+        else openBranches.add(id);
+        render();
+        return;
+      }
+
+      const avatarWrap = e.target.closest("[data-avatar-id]");
+      if (avatarWrap) {
+        const person = PEOPLE_MAP.get(avatarWrap.getAttribute("data-avatar-id"));
+        if (!person) return;
+        activePerson = person;
+        const currentPhoto = photoStore[person.id] || person.photo || "";
+        if (currentPhoto) {
+          document.getElementById("modalImg").src = currentPhoto;
+          document.getElementById("modalName").textContent = person.name;
+          document.getElementById("modalRole").textContent = person.role;
+          document.getElementById("modalDeleteBtn").style.display = photoStore[person.id] ? "inline-block" : "none";
+          document.getElementById("photoModal").classList.add("show");
+        } else {
+          document.getElementById("photoFileInput").click();
+        }
+      }
+    });
+
+    // UPLOAD & AUTO-RESIZE FOTO (180x180 JPEG)
+    document.getElementById("photoFileInput").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file || !activePerson) return;
+
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const size = 180;
+          const canvas = document.createElement("canvas");
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          photoStore[activePerson.id] = canvas.toDataURL("image/jpeg", 0.78);
+          savePhotos();
+          document.getElementById("photoModal").classList.remove("show");
+          render();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    });
+
+    // MODAL BUTTONS
+    document.getElementById("modalChangeBtn").addEventListener("click", () => {
+      document.getElementById("photoFileInput").click();
+    });
+    document.getElementById("modalDeleteBtn").addEventListener("click", () => {
+      if (activePerson && photoStore[activePerson.id]) {
+        delete photoStore[activePerson.id];
+        savePhotos();
+      }
+      document.getElementById("photoModal").classList.remove("show");
+      render();
+    });
+    document.getElementById("modalCloseBtn").addEventListener("click", () => {
+      document.getElementById("photoModal").classList.remove("show");
+    });
+    document.getElementById("photoModal").addEventListener("click", e => {
+      if (e.target.id === "photoModal") e.target.classList.remove("show");
+    });
+
+    // FILTER & SEARCH
+    document.querySelectorAll("[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.getAttribute("data-filter");
+        document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active", "active-w2"));
+        btn.classList.add(currentFilter === "w2" ? "active-w2" : "active");
+        render();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      render();
+    });
+
+    document.getElementById("expandAllBtn").addEventListener("click", () => {
+      openBranches = new Set(BRANCHES.map(b => b.id));
+      render();
+    });
+
+    document.getElementById("collapseAllBtn").addEventListener("click", () => {
+      openBranches.clear();
+      render();
+    });
+
+    // BACKUP / IMPORT JSON
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(photoStore, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "backup-foto-silsilah-bacil.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("importInput").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (typeof data === "object" && data !== null && !Array.isArray(data)) {
+            photoStore = { ...photoStore, ...data };
+            savePhotos();
+            render();
+            alert("Backup foto berhasil di-import!");
+          } else {
+            alert("Format JSON tidak valid.");
+          }
+        } catch {
+          alert("File JSON tidak valid.");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    // PRINT & RESET
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (confirm("Hapus semua foto yang tersimpan di browser? Pastikan sudah Backup JSON terlebih dahulu.")) {
+        photoStore = {};
+        savePhotos();
+        render();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
