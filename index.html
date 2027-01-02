@@ -75,6 +75,7 @@ li::before,li::after,li ul::before,ul.v::before{display:none!important}
 @keyframes ekor{from{stroke-dashoffset:16}70%,to{stroke-dashoffset:-100}}
 @keyframes titik{from{stroke-dashoffset:0}70%,to{stroke-dashoffset:-116}}
 @media(prefers-reduced-motion:reduce){#tree .e,#tree .k,#tree .h{display:none}}
+#view:active .e,#view:active .h,#view:active .k{animation-play-state:paused!important}
 </style>
 </head>
 <body>
@@ -195,7 +196,7 @@ function gambar(){T.querySelector(':scope>svg')?.remove();
   for(const t of v?[u]:[...u.children].map(c=>c.querySelector(':scope>.tray'))){
    const c=pos(t),dx=c.x-p.x,r=Math.min(14,Math.abs(dx)/2),k=Math.sign(dx),m=v?(p.b+c.y)/2:c.y-24;
    const jalur=`d="M${p.x} ${p.b}V${m-r}Q${p.x} ${m} ${p.x+k*r} ${m}H${c.x-k*r}Q${c.x} ${m} ${c.x} ${m+r}V${c.y}" pathLength="100" style="--d:${d}"`;
-   g+=`<path class="w" ${jalur}/><path class="e" ${jalur}/><path class="h" ${jalur}/><path class="k" ${jalur}/><circle cx="${c.x}" cy="${c.y-4}" r="4"/>`}}
+   g+=`<path class="w" ${jalur}/>`+(parseFloat(d)<1.5?`<path class="e" ${jalur}/><path class="h" ${jalur}/><path class="k" ${jalur}/>`:'')+`<circle cx="${c.x}" cy="${c.y-4}" r="4"/>`}}
  T.insertAdjacentHTML('afterbegin',`<svg aria-hidden="true">${g}</svg>`)}
 document.fonts.addEventListener('loadingdone',()=>root.p.length&&gambar());
 $('buka').onclick=()=>$('menu').showModal();
@@ -213,35 +214,48 @@ const V='https://www.gstatic.com/firebasejs/12.0.0/firebase-';
 const {initializeApp}=await import(V+'app.js');
 const {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut}=await import(V+'auth.js');
 const {getFirestore,doc,getDoc,getDocs,setDoc,collection}=await import(V+'firestore.js');
+const {getDatabase,ref,get,set}=await import(V+'database.js');
 const app=initializeApp({
+ databaseURL:"https://silsilah-bacil-default-rtdb.asia-southeast1.firebasedatabase.app",
  apiKey:"AIzaSyCZjts73bmlTweinepGcz3nJnloHpecyAQ",
  authDomain:"silsilah-bacil.firebaseapp.com",
  projectId:"silsilah-bacil",
  storageBucket:"silsilah-bacil.firebasestorage.app",
  messagingSenderId:"55363783289",
  appId:"1:55363783289:web:a966d0789a5c75318c22a8"});
-const auth=getAuth(app),db=getFirestore(app),pohon=doc(db,'keluarga','pohon');
+const auth=getAuth(app),db=getFirestore(app),rt=getDatabase(app),pohon=ref(rt,'keluarga');
+// bentuk di database: {nama, foto, pasangan, fotoPasangan, anak:{"01_nama":{...}}}
+const dari=(v,d=0)=>({p:[{n:v.nama||'',f:v.foto?'db:'+v.foto:''},...(v.pasangan?[{n:v.pasangan,f:v.fotoPasangan?'db:'+v.fotoPasangan:''}]:[])],
+ c:Object.keys(v.anak||{}).sort().map(k=>dari(v.anak[k],d+1)),o:d<3});
+function ke(x){const [a,b]=x.p,id=q=>q&&q.f.startsWith('db:')?q.f.slice(3):null;
+ return{nama:a.n,foto:id(a),pasangan:b?b.n:null,fotoPasangan:id(b),anak:Object.fromEntries(x.c.map((k,i)=>[String(i+1).padStart(2,'0')+'_'+slug(k.p[0].n),ke(k)]))}}
 let ada=false;
 const kabar=t=>$('tree').textContent=t;
 const latar=d=>document.querySelector('header').style.setProperty('--foto',`url("${d}")`);
-async function muat(){const [t,f]=await Promise.all([getDoc(pohon),getDocs(collection(db,'foto'))]);
- f.forEach(d=>FOTO[d.id]=d.data().d);if(FOTO.header)latar(FOTO.header);ada=t.exists();
- if(!ada)return kabar('Data belum ada. Ketuk Masuk, lalu Impor data.');
- Object.assign(root,parse(t.data().teks));render();center()}
+async function muat(){const [t,f]=await Promise.all([get(pohon),get(ref(rt,'foto'))]);
+ Object.assign(FOTO,f.val()||{});if(FOTO.header)latar(FOTO.header);ada=t.exists();
+ if(!ada)return kabar('Data belum ada. Buka Menu, lalu Masuk.');
+ Object.assign(root,dari(t.val()));render();center()}
+// sekali saja: pindahkan data dan foto dari Firestore
+async function pindah(){const [t,f]=await Promise.all([getDoc(doc(db,'keluarga','pohon')),getDocs(collection(db,'foto'))]);
+ if(!t.exists())return kabar('Data belum ada. Buka Menu, lalu Impor data.');
+ f.forEach(d=>FOTO[d.id]=d.data().d);await set(ref(rt,'foto'),FOTO);
+ Object.assign(root,parse(t.data().teks));await set(pohon,ke(root));ada=true;
+ if(FOTO.header)latar(FOTO.header);render();center()}
 const siap=muat();
 siap.catch(e=>kabar('Gagal memuat database: '+(e.code||e.message)));
 window.masuk=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>say('Gagal masuk: '+e.code));
 $('login').onclick=masuk;
 // foto baru disimpan di koleksi "foto", pohon keluarga hanya menyimpan nomornya
 async function simpan(){try{
- const jalan=async x=>{for(const q of x.p)if(q.f.startsWith('data:')){const id=crypto.randomUUID(),d=q.f;await setDoc(doc(db,'foto',id),{d});FOTO[id]=d;q.f='db:'+id}
+ const jalan=async x=>{for(const q of x.p)if(q.f.startsWith('data:')){const id=crypto.randomUUID(),d=q.f;await set(ref(rt,'foto/'+id),d);FOTO[id]=d;q.f='db:'+id}
   for(const k of x.c)await jalan(k)};
- await jalan(root);await setDoc(pohon,{teks:text(root)});ada=true;say('Tersimpan.');return true}
+ await jalan(root);await set(pohon,ke(root));ada=true;say('Tersimpan.');return true}
  catch(e){say('Gagal menyimpan: '+(e.code||e.message))}}
 onAuthStateChanged(auth,async u=>{window.admin=false;$('impor').hidden=$('ganti').hidden=true;$('keluar').hidden=!u;$('login').hidden=!!u;if(!u)return;
- try{await siap;await setDoc(doc(db,'keluarga','cek'),{t:Date.now()}); // hanya pengelola yang lolos
-  window.simpan=simpan;window.admin=true;$('impor').hidden=$('ganti').hidden=false;say('Mode pengelola aktif.')}
- catch(e){say(e.code==='permission-denied'?'Akun ini bukan pengelola.':'Gagal: '+(e.code||e.message));if(e.code==='permission-denied')signOut(auth)}});
+ try{await siap;await set(ref(rt,'cek'),Date.now()); // hanya pengelola yang lolos
+  window.simpan=simpan;window.admin=true;$('impor').hidden=$('ganti').hidden=false;say('Mode pengelola aktif.');if(!ada)await pindah()}
+ catch(e){say(/permission.denied/i.test(e.code||e.message)?'Akses ditolak. Cek Rules dan email pengelola.':'Gagal: '+(e.code||e.message));if(/permission.denied/i.test(e.code||e.message))signOut(auth)}});
 $('keluar').onclick=()=>signOut(auth);
 // ambil foto lama dari folder foto/, potong persegi 200px
 async function ambil(url){try{const res=await fetch(url);if(!res.ok)return'';
@@ -260,7 +274,7 @@ $('berkas').onchange=async e=>{const file=e.target.files[0];e.target.value='';if
  try{const j=JSON.parse(await file.text());if(typeof j.pohon!=='string')throw Error('file tidak dikenali');
   say('Mengimpor, mohon tunggu…');
   Object.assign(root,gabung(parse(j.pohon),{...root}));
-  if(j.header&&!FOTO.header){await setDoc(doc(db,'foto','header'),{d:j.header});FOTO.header=j.header;latar(j.header)}
+  if(j.header&&!FOTO.header){await set(ref(rt,'foto/header'),j.header);FOTO.header=j.header;latar(j.header)}
   const jalan=async x=>{for(const q of x.p)if(!q.f){const d=await ambil('foto/'+slug(q.n)+'.jpg');if(d)q.f=d}for(const k of x.c)await jalan(k)};
   await jalan(root);const ok=await simpan();render();center();if(ok)say('Impor selesai.')}
  catch(err){say('Impor gagal: '+(err.code||err.message))}};
@@ -268,7 +282,7 @@ $('ganti').onclick=()=>$('foto').click();
 $('foto').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;
  try{const im=await createImageBitmap(file),c=document.createElement('canvas');c.width=1400;c.height=357;
   const k=Math.max(1400/im.width,357/im.height);c.getContext('2d').drawImage(im,(1400-im.width*k)/2,(357-im.height*k)/2,im.width*k,im.height*k);
-  const d=c.toDataURL('image/jpeg',.75);await setDoc(doc(db,'foto','header'),{d});FOTO.header=d;latar(d);say('Foto header diganti.')}
+  const d=c.toDataURL('image/jpeg',.75);await set(ref(rt,'foto/header'),d);FOTO.header=d;latar(d);say('Foto header diganti.')}
  catch(err){say('Gagal mengganti foto: '+(err.code||err.message))}};
 </script>
 </body>
