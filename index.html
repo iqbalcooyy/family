@@ -40,6 +40,8 @@ ul.v>li{padding:0}ul.v>li::before,ul.v>li::after{display:none}
 .lbl{text-align:center;font:600 12px Figtree,sans-serif;color:var(--primary);padding:0 0 5px}
 .tag{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:99px;background:var(--primary);color:#fff;font-size:11px}
 .tag.m{background:var(--tray);color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 16px;border-radius:99px;max-width:92vw}
+#toast:empty{display:none}
 small{display:block;margin-top:4px}
 .t{margin-top:6px;color:var(--primary);position:relative;z-index:1}
 dialog{margin:auto;border:0;border-radius:24px;padding:20px;width:min(360px,92vw)}
@@ -53,14 +55,14 @@ dialog div{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
 <header><h1>Bani Kong H. Bacil Bin Liman</h1></header>
 <nav>
 <button id="in" aria-label="Perbesar">+</button><button id="out" aria-label="Perkecil">−</button>
-<button id="fit">Pas layar</button><button id="all">Buka semua</button><button id="none">Ringkas</button>
+<button id="fit">Pas layar</button><button id="all">Buka semua</button><button id="none">Ringkas</button><button id="keluar" hidden>Keluar</button>
 </nav>
 <main id="view"><div id="tree"></div></main>
 <dialog id="gate">
-<h2>Khusus pengelola</h2>
-<label>Kata sandi<input id="pw" type="password"></label><label id="err" role="alert"></label>
-<div><button id="unlock" class="dark">Buka</button><button id="nope">Batal</button></div>
+<h2>Khusus pengelola</h2><p>Masuk untuk mengubah data dan foto.</p>
+<div><button id="unlock" class="dark">Masuk dengan Google</button><button id="nope">Batal</button></div>
 </dialog>
+<div id="toast" role="status"></div>
 <dialog id="dlg">
 <h2>Ubah anggota</h2>
 <div id="fields" style="display:block"></div>
@@ -177,7 +179,8 @@ function parse(t){const st=[];let root;
 const text=(x,d=0)=>' '.repeat(d)+x.p.map(q=>q.n+(q.f?` [${q.f}]`:'')).join(' & ')+'\n'+x.c.map(k=>text(k,d+1)).join('');
 let draft;try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.base===base)draft=s.data}catch(e){}
 const root=parse(draft||base);
-function keep(){try{localStorage.setItem(KEY,JSON.stringify({base,data:text(root)}))}catch(e){alert('Penyimpanan browser penuh. Perubahan terakhir tidak tersimpan.')}}
+const FOTO={};
+function keep(){window.simpan&&simpan()}
 
 const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s)e.textContent=s;return e};
 const slug=n=>n.replace(/\s+Bin(ti)?\s.*$/i,'').replace(/\b(Almh|Alm|Hj|H|Ibu|Ust)\b\.?/g,'').replace(/['’]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -187,7 +190,7 @@ function node(x,parent,d=0,i=0){const li=el('li'),tray=el('div','tray'),card=el(
  const label=d===1?'Istri '+(['pertama','kedua'][i]||'ke-'+(i+1)):d===2?(parent.c.length>1?'Anak ke-'+(i+1):'Anak tunggal'):d>2?['Cucu','Cicit','Canggah'][d-3]||'Keturunan':'';
  if(label)tray.append(el('div','lbl',label));
  for(const[j,q]of x.p.entries()){const p=el('div','p'),ph=el('div','ph',initials(q.n));
-  {const src=q.f||'foto/'+slug(q.n)+'.jpg',im=new Image();im.onload=()=>{ph.textContent='';ph.style.backgroundImage=`url("${src}")`};im.src=src}
+  {const db=q.f.startsWith('db:'),src=db&&FOTO[q.f.slice(3)]||(!db&&q.f)||'foto/'+slug(q.n)+'.jpg',im=new Image();im.onload=()=>{ph.textContent='';ph.style.backgroundImage=`url("${src}")`};im.src=src}
   p.append(ph,el('b','',q.n));if(d===2)p.append(el('span','tag'+(j?' m':''),j?'Menantu':'Anak kandung'));card.append(p)}
  card.onclick=()=>guard(()=>edit(x,parent));card.onkeydown=e=>{if(e.key==='Enter')card.click()};
  tray.append(card);li.append(tray);
@@ -225,12 +228,9 @@ V.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();
 V.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.1:.9,...local(e.clientX,e.clientY))},{passive:false});
 V.onscroll=()=>V.scrollTo(0,0);
 
-// GANTI KATA SANDI DI SINI
-const SANDI='BaniBacil2027';
-let unlocked=false,next;
-function guard(f){if(unlocked)return f();next=f;$('pw').value='';$('err').textContent='';$('gate').showModal()}
-$('unlock').onclick=()=>{if($('pw').value!==SANDI){$('err').textContent='Kata sandi salah.';return}unlocked=true;$('gate').close();next()};
-$('pw').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('unlock').click()}};
+function say(t){const m=$('toast');m.textContent=t;clearTimeout(m.t);m.t=setTimeout(()=>m.textContent='',5000)}
+function guard(f){if(window.admin)return f();$('gate').showModal()}
+$('unlock').onclick=()=>{$('gate').close();window.masuk?masuk():say('Belum tersambung ke database. Coba lagi.')};
 $('nope').onclick=()=>$('gate').close();
 let cur,par,photos;
 function edit(x,parent){cur=x;par=parent;photos=x.p.map(q=>q.f);$('fields').replaceChildren();$('kid').value='';$('del').hidden=!parent;
@@ -257,6 +257,39 @@ $('all').onclick=()=>{openAll(root,true);render();center(true)};
 $('none').onclick=()=>{openAll(root,false);render();center()};
 $('in').onclick=()=>zoom(1.25);$('out').onclick=()=>zoom(.8);$('fit').onclick=()=>center(true);
 render();center();
+</script>
+<script type="module">
+const V='https://www.gstatic.com/firebasejs/12.0.0/firebase-';
+const {initializeApp}=await import(V+'app.js');
+const {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut}=await import(V+'auth.js');
+const {getFirestore,doc,getDoc,getDocs,setDoc,collection}=await import(V+'firestore.js');
+const app=initializeApp({
+ apiKey:"AIzaSyCZjts73bmlTweinepGcz3nJnloHpecyAQ",
+ authDomain:"silsilah-bacil.firebaseapp.com",
+ projectId:"silsilah-bacil",
+ storageBucket:"silsilah-bacil.firebasestorage.app",
+ messagingSenderId:"55363783289",
+ appId:"1:55363783289:web:a966d0789a5c75318c22a8"});
+const auth=getAuth(app),db=getFirestore(app),pohon=doc(db,'keluarga','pohon');
+let ada=false;
+async function muat(){const [t,f]=await Promise.all([getDoc(pohon),getDocs(collection(db,'foto'))]);
+ f.forEach(d=>FOTO[d.id]=d.data().d);ada=t.exists();
+ if(ada)Object.assign(root,parse(t.data().teks));
+ render();center()}
+const siap=muat();
+siap.catch(e=>say('Gagal memuat database: '+(e.code||e.message)));
+window.masuk=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>say('Gagal masuk: '+e.code));
+// foto baru disimpan di koleksi "foto", pohon keluarga hanya menyimpan nomornya
+async function simpan(){try{
+ const jalan=async x=>{for(const q of x.p)if(q.f.startsWith('data:')){const id=crypto.randomUUID(),d=q.f;await setDoc(doc(db,'foto',id),{d});FOTO[id]=d;q.f='db:'+id}
+  for(const k of x.c)await jalan(k)};
+ await jalan(root);await setDoc(pohon,{teks:text(root)});ada=true;say('Tersimpan.')}
+ catch(e){say('Gagal menyimpan: '+(e.code||e.message))}}
+onAuthStateChanged(auth,async u=>{window.admin=false;$('keluar').hidden=!u;if(!u)return;
+ try{await siap;await setDoc(doc(db,'keluarga','cek'),{t:Date.now()}); // hanya pengelola yang lolos
+  window.simpan=simpan;if(!ada)await simpan();window.admin=true;say('Mode pengelola aktif. Ketuk kartu untuk mengubah.')}
+ catch(e){say(e.code==='permission-denied'?'Akun ini bukan pengelola.':'Gagal: '+(e.code||e.message));if(e.code==='permission-denied')signOut(auth)}});
+$('keluar').onclick=()=>signOut(auth);
 </script>
 </body>
 </html>
