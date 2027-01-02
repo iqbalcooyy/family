@@ -54,21 +54,33 @@ nav{position:relative;flex-wrap:nowrap;max-width:560px;width:100%;margin:auto}
 nav input{flex:1;min-width:0;margin:0;border-radius:99px;padding:8px 16px}
 #hasil{position:absolute;top:100%;left:8px;right:8px;z-index:5;max-height:50vh;overflow:auto;background:#fff;border-radius:20px;box-shadow:0 12px 30px #12347833}
 #hasil button{display:block;width:100%;text-align:left;border:0;border-radius:0}
-#menu{margin:64px 12px auto auto;width:230px;padding:10px}#menu button{display:block;width:100%;margin:4px 0}
+#menu{margin:0 0 0 auto;height:100%;max-height:100%;width:min(320px,85vw);padding:16px 20px;border-radius:24px 0 0 24px}
+#menu[open]{display:flex;flex-direction:column;animation:geser .28s ease-out}
+@keyframes geser{from{transform:translateX(100%)}}
+#menu button{flex:none;text-align:left;border:0;border-bottom:1px solid #0B12201f;border-radius:0;min-height:54px;font:500 17px Figtree,sans-serif;padding:0 4px}
+#menu .tutup{align-self:flex-end;min-height:0;padding:10px 18px;border-radius:99px;background:var(--ink);color:#fff;font-size:14px;margin-bottom:12px}
+#menu #login,#menu #keluar{margin-top:auto;border:0;border-radius:99px;background:var(--primary);color:#fff;text-align:center}
 #zoom{position:fixed;right:10px;bottom:34px;display:flex;gap:4px}
 footer{text-align:center;font-size:11px;color:var(--muted);padding:4px}footer a{color:var(--primary)}
 .hit .card{outline:3px solid var(--primary);box-shadow:0 0 24px #1257E399}
-li::before,li::after,li ul::before{animation:nyala 3.6s ease-in-out infinite;animation-delay:calc(var(--d,0s) + .3s)}
-li ul::before{animation-delay:var(--d,0s)}
-li:only-child::after{left:var(--x,50%)}
-@keyframes nyala{0%,45%,100%{border-color:var(--line);filter:none}18%{border-color:#4A90EA;filter:drop-shadow(0 0 5px #1257E3)}}
-@media(prefers-reduced-motion:reduce){li::before,li::after,li ul::before{animation:none}}
+li::before,li::after,li ul::before,ul.v::before{display:none!important}
+#tree>svg{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
+#tree path{fill:none;stroke-linecap:round}
+#tree .w{stroke:#0B122030;stroke-width:1.5}
+#tree .e,#tree .k,#tree .h{stroke:#1257E3;animation:titik 3s linear var(--d) infinite both}
+#tree .e{stroke-width:2.5;opacity:.5;stroke-dasharray:16 300;animation-name:ekor}
+#tree .k{stroke-width:7;stroke-dasharray:.1 300}
+#tree .h{stroke-width:18;opacity:.18;stroke-dasharray:.1 300}
+#tree circle{fill:#fff;stroke:#1257E3;stroke-width:1.5}
+@keyframes ekor{from{stroke-dashoffset:16}70%,to{stroke-dashoffset:-100}}
+@keyframes titik{from{stroke-dashoffset:0}70%,to{stroke-dashoffset:-116}}
+@media(prefers-reduced-motion:reduce){#tree .e,#tree .k,#tree .h{display:none}}
 </style>
 </head>
 <body>
 <header><h1>Bani Kong H. Bacil Bin Liman</h1></header>
 <nav><input id="cari" type="search" placeholder="Cari nama anggota keluarga…" autocomplete="off"><button id="buka" class="dark" aria-label="Menu">☰ Menu</button><div id="hasil"></div></nav>
-<dialog id="menu"><button id="login">Masuk (pengelola)</button><button id="impor" hidden>Impor data</button><button id="ganti" hidden>Ganti foto header</button><button id="all">Buka semua</button><button id="none">Ringkas</button><button id="keluar" hidden>Keluar</button><button>Tutup</button></dialog>
+<dialog id="menu" aria-label="Menu"><button class="tutup">✕ Tutup</button><button id="all">Buka semua</button><button id="none">Ringkas</button><button id="impor" hidden>Impor data</button><button id="ganti" hidden>Ganti foto header</button><button id="login">Masuk (pengelola)</button><button id="keluar" hidden>Keluar</button></dialog>
 <input type="file" id="berkas" accept=".json" hidden><input type="file" id="foto" accept="image/*" hidden>
 <main id="view"><div id="tree"></div></main>
 <div id="zoom"><button id="in" aria-label="Perbesar">+</button><button id="out" aria-label="Perkecil">−</button><button id="fit">Pas layar</button></div>
@@ -124,7 +136,7 @@ let btn;function render(){btn=new Map();if(!root.p.length)return btn;const u=el(
   sub.style.setProperty('--x',mid+'px');
   const geser=(l,kec)=>{for(const e of l.children)if(e!==kec){e.style.position='relative';e.style.left=dx+'px'}};
   geser(li,sub);if(li!==atas){geser(atas,up);up.style.setProperty('--x',`calc(50% + ${dx}px)`)}}
- return btn}
+ gambar();return btn}
 
 let X=0,Y=0,S=1,moved=false;const V=$('view'),T=$('tree'),P=new Map();
 const move=()=>T.style.transform=`translate(${X}px,${Y}px) scale(${S})`;
@@ -175,8 +187,19 @@ $('all').onclick=()=>{openAll(root,true);render();center(true)};
 $('none').onclick=()=>{openAll(root,false);render();center()};
 $('in').onclick=()=>zoom(1.25);$('out').onclick=()=>zoom(.8);$('fit').onclick=()=>center(true);
 $('tree').textContent='Memuat data…';
+function gambar(){T.querySelector(':scope>svg')?.remove();
+ const pos=e=>{const w=e.offsetWidth,h=e.offsetHeight;let x=0,y=0;for(;e&&e!==T;e=e.offsetParent){x+=e.offsetLeft;y+=e.offsetTop}return{x:x+w/2,y,b:y+h}};
+ let g='';
+ for(const li of T.querySelectorAll('li')){const u=li.querySelector(':scope>ul');if(!u)continue;
+  const p=pos(li.querySelector(':scope>.t')),v=u.classList.contains('v'),d=u.style.getPropertyValue('--d')||'0s';
+  for(const t of v?[u]:[...u.children].map(c=>c.querySelector(':scope>.tray'))){
+   const c=pos(t),dx=c.x-p.x,r=Math.min(14,Math.abs(dx)/2),k=Math.sign(dx),m=v?(p.b+c.y)/2:c.y-24;
+   const jalur=`d="M${p.x} ${p.b}V${m-r}Q${p.x} ${m} ${p.x+k*r} ${m}H${c.x-k*r}Q${c.x} ${m} ${c.x} ${m+r}V${c.y}" pathLength="100" style="--d:${d}"`;
+   g+=`<path class="w" ${jalur}/><path class="e" ${jalur}/><path class="h" ${jalur}/><path class="k" ${jalur}/><circle cx="${c.x}" cy="${c.y-4}" r="4"/>`}}
+ T.insertAdjacentHTML('afterbegin',`<svg aria-hidden="true">${g}</svg>`)}
+document.fonts.addEventListener('loadingdone',()=>root.p.length&&gambar());
 $('buka').onclick=()=>$('menu').showModal();
-$('menu').onclick=e=>{if(e.target===$('menu')||e.target.closest('button'))$('menu').close()};
+$('menu').onclick=e=>{if(e.target===$('menu')&&e.clientX<$('menu').getBoundingClientRect().left||e.target.closest('button'))$('menu').close()};
 $('cari').oninput=()=>{const q=$('cari').value.trim().toLowerCase(),ada=[];
  const jalan=(x,jalur)=>{x.p.forEach((o,k)=>{if(q&&o.n.toLowerCase().includes(q))ada.push({x,jalur,o,k})});x.c.forEach(c=>jalan(c,[...jalur,x]))};jalan(root,[]);
  $('hasil').replaceChildren(...ada.slice(0,20).map(({x,jalur,o,k})=>{const b=el('button','',o.n),u=k?x:jalur[jalur.length-1];
